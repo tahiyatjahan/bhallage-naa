@@ -97,10 +97,13 @@ class MoodJournalController extends Controller
             ]);
 
             // Create notification for all admins about the support report
+            $keywordLabels = array_map(function ($category) {
+                return ucfirst(str_replace('_', ' ', $category));
+            }, array_keys($detectedKeywords));
             NotificationService::report(
                 reportableType: 'MoodJournal',
                 reportableId: $journal->id,
-                reportReason: 'Triggering keywords detected: ' . implode(', ', $detectedKeywords),
+                reportReason: 'Triggering keywords detected: ' . implode(', ', $keywordLabels),
                 actionUrl: route('support-reports.index')
             );
         }
